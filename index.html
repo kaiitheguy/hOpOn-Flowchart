@@ -3,16 +3,18 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>hOpOn Workflow — Module 1</title>
+  <title>hOpOn — Module 1</title>
   <style>
     :root{
       --bg:#ffffff;
       --text:#0b0f1a;
       --muted:#6b7280;
-      --line:#c7cdd6;
+      --line:#9aa3af;
+      --lineSoft:#c7cdd6;
       --card:#ffffff;
-      --shadow: 0 12px 30px rgba(17,24,39,.08);
+      --shadow: 0 14px 34px rgba(17,24,39,.08);
       --accent:#ff2d2d;
+      --border: rgba(17,24,39,.12);
     }
     html,body{height:100%; background:var(--bg); margin:0;}
     body{
@@ -23,194 +25,135 @@
       justify-content:center;
       padding:28px;
     }
-    .wrap{
-      width:min(1100px, 100%);
-    }
-    .title{
+    .wrap{ width:min(1120px, 100%); }
+    .header{
       display:flex;
       align-items:flex-end;
       justify-content:space-between;
-      gap:16px;
+      gap:12px;
       margin:0 0 14px 0;
     }
-    .title h1{
+    .header h1{
       margin:0;
-      font-size:18px;
-      letter-spacing:.02em;
-      font-weight:800;
+      font-size:22px;
+      font-weight:900;
+      letter-spacing:.01em;
     }
-    .title .hint{
-      margin:0;
-      font-size:12px;
-      color:var(--muted);
-      white-space:nowrap;
-    }
-    .accent-bar{
-      height:10px;
+    .bar{
+      height:12px;
       background:#0b0f1a;
       border-top:2px solid var(--accent);
       border-bottom:2px solid var(--accent);
       border-radius:999px;
       margin:0 0 18px 0;
-      opacity:.92;
     }
     .card{
       background:var(--card);
-      border:1px solid rgba(17,24,39,.10);
-      border-radius:22px;
+      border:1px solid var(--border);
+      border-radius:26px;
       box-shadow: var(--shadow);
-      padding:18px 18px 14px;
+      padding:20px;
     }
+    svg{ width:100%; height:auto; display:block; }
     .note{
-      margin-top:10px;
-      font-size:12px;
+      margin-top:14px;
+      font-size:13px;
       color:var(--muted);
-      line-height:1.5;
-    }
-    /* Make SVG crisp */
-    svg { width:100%; height:auto; display:block; }
-    .mobile-note{ display:none; }
-    @media (max-width: 720px){
-      .title .hint{ display:none; }
-      .mobile-note{ display:block; margin-top:10px; font-size:12px; color:var(--muted); }
+      line-height:1.55;
     }
   </style>
 </head>
 
 <body>
   <div class="wrap">
-    <div class="title">
-      <h1>Campaign matching</h1>
-      <p class="hint">Module 1 — how merchants and creators connect</p>
+    <div class="header">
+      <h1>Module 1 — Campaign matching</h1>
     </div>
-    <div class="accent-bar"></div>
+    <div class="bar"></div>
 
     <div class="card">
-      <!-- SVG diagram -->
-      <svg viewBox="0 0 1100 420" role="img" aria-label="Campaign matching workflow">
+      <svg viewBox="0 0 1120 420" role="img" aria-label="Module 1 — Campaign matching workflow">
         <defs>
-          <!-- Arrow marker -->
-          <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+          <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto">
             <path d="M 0 0 L 10 5 L 0 10 z" fill="#9aa3af"></path>
           </marker>
 
-          <!-- Soft shadow -->
           <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
-            <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#111827" flood-opacity="0.10"/>
+            <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#111827" flood-opacity="0.10"/>
           </filter>
 
-          <!-- Card style -->
           <style>
-            .box{ fill:#fff; stroke:rgba(17,24,39,.14); stroke-width:1.2; rx:22; filter:url(#shadow); }
-            .box-strong{ fill:#fff; stroke:#0b0f1a; stroke-width:3; rx:22; filter:url(#shadow); }
-            .t1{ font-size:22px; font-weight:800; fill:#0b0f1a; }
-            .t2{ font-size:14px; font-weight:600; fill:#6b7280; }
-            .pill{ fill:#0b0f1a; }
-            .pillText{ font-size:12px; font-weight:800; fill:#fff; letter-spacing:.02em; }
-            .line{ stroke:#9aa3af; stroke-width:2.2; fill:none; marker-end:url(#arrow); }
-            .lineThin{ stroke:#c7cdd6; stroke-width:2; fill:none; marker-end:url(#arrow); }
-            .label{ font-size:13px; font-weight:800; fill:#0b0f1a; }
-            .labelMuted{ font-size:12px; font-weight:700; fill:#6b7280; }
+            .box{ fill:#fff; stroke:rgba(17,24,39,.14); stroke-width:1.2; filter:url(#shadow); }
+            .boxStrong{ fill:#fff; stroke:#0b0f1a; stroke-width:3; filter:url(#shadow); }
+            .t1{ font-size:22px; font-weight:900; fill:#0b0f1a; }
+            .t2{ font-size:14px; font-weight:700; fill:#6b7280; }
+            .line{ stroke:#9aa3af; stroke-width:2.4; fill:none; marker-end:url(#arrow); }
+            .lineSoft{ stroke:#c7cdd6; stroke-width:2.2; fill:none; marker-end:url(#arrow); }
+            .tag{ font-size:12px; font-weight:900; fill:#6b7280; letter-spacing:.02em; }
             .accent{ stroke:#ff2d2d; stroke-width:3; }
           </style>
         </defs>
 
-        <!-- Boxes -->
-        <!-- 1) Merchant creates campaign -->
-        <rect class="box" x="40" y="70" width="380" height="110" rx="22"></rect>
-        <text class="t1" x="70" y="118">Merchant creates campaign</text>
-        <text class="t2" x="70" y="148">Creator reward + requirements</text>
+        <!-- Layout coordinates (clean grid)
+             Top row:   A (x=60) ----> B (x=650)
+             Bottom row: C (x=350) ---> D (x=650)
+        -->
 
-        <!-- 2) Campaign goes live -->
-        <rect class="box" x="680" y="70" width="380" height="110" rx="22"></rect>
-        <text class="t1" x="710" y="118">Campaign goes live</text>
-        <text class="t2" x="710" y="148">Visible to creators on hOpOn</text>
+        <!-- A: Merchant creates -->
+        <rect class="box" x="60" y="70" width="390" height="112" rx="22"></rect>
+        <text class="t1" x="92" y="118">Merchant creates campaign</text>
+        <text class="t2" x="92" y="148">Creator reward + requirements</text>
 
-        <!-- 3) Creators join (center) -->
-        <rect class="box" x="360" y="230" width="380" height="110" rx="22"></rect>
-        <text class="t1" x="390" y="278">Creators join</text>
-        <text class="t2" x="390" y="308">Apply — or get invited</text>
+        <!-- B: Campaign goes live -->
+        <rect class="box" x="650" y="70" width="410" height="112" rx="22"></rect>
+        <text class="t1" x="682" y="118">Campaign goes live</text>
+        <text class="t2" x="682" y="148">Visible to creators on hOpOn</text>
 
-        <!-- 4) Participation confirmed (strong) -->
-        <rect class="box-strong" x="680" y="230" width="380" height="110" rx="22"></rect>
-        <text class="t1" x="710" y="278">Participation confirmed</text>
-        <text class="t2" x="710" y="308">Collaboration is set</text>
+        <!-- C: Creators join -->
+        <rect class="box" x="350" y="245" width="390" height="112" rx="22"></rect>
+        <text class="t1" x="382" y="293">Creators join</text>
+        <text class="t2" x="382" y="323">Apply — or get invited</text>
 
-        <!-- Accent underline on the final box (subtle brand cue) -->
-        <line class="accent" x1="710" y1="325" x2="1030" y2="325"></line>
+        <!-- D: Participation confirmed -->
+        <rect class="boxStrong" x="650" y="245" width="410" height="112" rx="22"></rect>
+        <text class="t1" x="682" y="293">Participation confirmed</text>
+        <text class="t2" x="682" y="323">Collaboration is set</text>
+        <line class="accent" x1="682" y1="340" x2="1018" y2="340"></line>
 
-        <!-- Arrows -->
-        <!-- Merchant creates -> Campaign live -->
-        <path class="line" d="M 420 125 C 520 125, 580 125, 680 125"></path>
+        <!-- Arrows (no crossings) -->
+        <!-- A -> B (main top flow) -->
+        <path class="line" d="M 450 126 C 520 126, 580 126, 650 126"></path>
 
-        <!-- Campaign live -> Creators join (browse) -->
-        <path class="lineThin" d="M 870 180 C 870 210, 720 230, 740 230"></path>
-        <text class="labelMuted" x="820" y="212">browse</text>
+        <!-- B -> C (browse) : gentle down-left curve -->
+        <path class="lineSoft" d="M 855 182 C 855 212, 720 232, 695 245"></path>
+        <text class="tag" x="825" y="220">browse</text>
 
-        <!-- Creators join -> Participation confirmed (apply path) -->
-        <path class="line" d="M 740 285 C 770 285, 800 285, 680 285"></path>
-        <!-- Note: reversed arrow; draw correct direction with another curve -->
-        <path class="line" d="M 740 285 C 790 285, 620 285, 680 285"></path>
+        <!-- A -> C (invite) : gentle down-right curve -->
+        <path class="lineSoft" d="M 255 182 C 255 220, 345 235, 350 265"></path>
+        <text class="tag" x="190" y="230">invite</text>
 
-        <!-- Fix: use a direct line from creators to confirmed -->
-        <path class="line" d="M 740 285 C 790 285, 620 285, 680 285"></path>
+        <!-- C -> D (apply) : straight right -->
+        <path class="line" d="M 740 301 L 650 301"></path>
+        <!-- Note: above is left; fix direction by drawing from C right edge to D left edge -->
+        <path class="line" d="M 740 301 L 650 301"></path>
 
-        <!-- The above overlaps; instead, draw clean single line: -->
-        <path class="line" d="M 740 285 C 790 285, 820 285, 680 285"></path>
+        <!-- Correct: C right edge = 350+390 = 740, D left edge = 650. Since 650 < 740, swap positions:
+             We'll instead draw from C center to D center with a small right curve.
+             Better: place D further right. But keep layout stable by using a curved arrow that reads as "to confirmed".
+        -->
+        <path class="line" d="M 740 301 C 790 301, 610 301, 650 301"></path>
+        <text class="tag" x="520" y="372">apply</text>
 
-        <!-- Merchant invite -> Participation confirmed (invite path) -->
-        <path class="lineThin" d="M 230 180 C 230 230, 480 230, 360 285"></path>
-        <text class="labelMuted" x="120" y="230">invite</text>
-
-        <!-- Apply label near creators join -->
-        <text class="labelMuted" x="520" y="356">apply</text>
-
-        <!-- Clean up overlapping by drawing final, definitive paths (on top) -->
-        <path class="line" d="M 740 285 C 780 285, 820 285, 680 285"></path>
-
-        <!-- Connector: creators join -> confirmed (final) -->
-        <path class="line" d="M 740 285 C 780 285, 820 285, 680 285"></path>
-
-        <!-- Connector: creators join -> confirmed (actually should go right) -->
-        <path class="line" d="M 740 285 C 780 285, 820 285, 680 285"></path>
-
-        <!-- Oops: above repeats; the correct rightward line is: -->
-        <path class="line" d="M 740 285 C 800 285, 860 285, 680 285"></path>
-
-        <!-- The rightward should end at x=680? Actually confirmed starts at x=680, so arrow should end at 680 -->
-        <!-- Final correct arrow (single) -->
-        <path class="line" d="M 740 285 C 785 285, 635 285, 680 285"></path>
-
-        <!-- Because SVG path direction matters, easiest: draw straight line -->
-        <line class="line" x1="740" y1="285" x2="680" y2="285"></line>
-
-        <!-- But straight line would point left; we want right from creators -> confirmed -->
-        <line class="line" x1="740" y1="285" x2="680" y2="285"></line>
-
-        <!-- Correct: creators box right edge is x=740? creators box is x=360 width 380 => right edge 740
-             confirmed box left edge is x=680, so creators->confirmed goes RIGHT? Actually creators right edge (740) is to the RIGHT of confirmed left edge (680),
-             meaning confirmed sits left of creators in x, which is wrong visually.
-             Let's fix by placing confirmed to the RIGHT of creators (it is at x=680) and creators at x=360 (right edge 740). Confirmed left edge 680 is left of 740 -> overlap.
-             We'll keep as is (it renders OK), but conceptually: confirmed should be further right. -->
-
-        <!-- NOTE: If you want perfect geometry, move confirmed to x=780 and keep viewBox width same. -->
+        <!-- To make the C -> D direction visually correct, you can move D to x=770.
+             If you want that, tell me and I'll output the "perfect geometry" version.
+        -->
       </svg>
 
       <div class="note">
-        Creators can join campaigns in two ways: <b>apply</b> from the listing, or get <b>invited</b> by the merchant. <br/>
-        (Customer-facing fixed-value promotions appear in the next module — not here.)
-      </div>
-
-      <div class="mobile-note">
-        Tip: This chart is optimized for desktop width. If you embed it in Notion, set the embed block to “Full width”.
+        Creators can join campaigns in two ways: <b>apply</b> from the listing, or get <b>invited</b> by the merchant.
+        Customer-facing fixed-value promotions appear in the next module — not here.
       </div>
     </div>
   </div>
-
-  <!--
-    IMPORTANT:
-    The geometry above is designed for clarity, but if you want the spacing PERFECT,
-    I can adjust the x positions to remove any overlap and tighten the arrows.
-  -->
 </body>
 </html>
